@@ -12,6 +12,7 @@
     --link:       light-dark(#34678c, #8ab4d6);   /* same blue as the CV */
     --link-line:  light-dark(rgba(52, 103, 140, 0.4), rgba(138, 180, 214, 0.4));
     --hr:         light-dark(rgba(0, 0, 0, 0.75), rgba(255, 255, 255, 0.5));
+    --line-fill:  light-dark(#8f8f8f, #8a8a8a);   /* the part of the line already scrolled past */
 }
 :root[data-theme="light"] {
     color-scheme: light;
@@ -140,9 +141,21 @@ hr {
 /* ---------- Timeline ---------- */
 
 .timeline {
+    position: relative;
     margin-top: 0;
     margin-bottom: 0;
     list-style: none;
+}
+
+/* Darker line that fills in as the reader scrolls; timeline.js sets its position and length */
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: var(--fill-top, 0);
+    left: var(--fill-left, 0);
+    width: 2px;
+    height: var(--fill-height, 0);
+    background-color: var(--line-fill);
 }
 
 /* Each entry: year | logo (with the timeline line and dot) | text */
@@ -222,6 +235,91 @@ hr {
     text-decoration-color: currentColor;
 }
 
+/* Dots the reader has scrolled past take the darker fill color */
+.entry.is-reached .entry-logo::before {
+    background-color: var(--line-fill);
+}
+
+/* Personal milestones (moves, first PC, drums, birth) get a hollow dot */
+.entry-life .entry-logo::before,
+.entry-life.is-reached .entry-logo::before {
+    background-color: var(--bg);
+    border-color: var(--line);
+}
+.entry-life.is-reached .entry-logo::before {
+    border-color: var(--line-fill);
+}
+
+/* ---------- Timeline: "Now" marker ---------- */
+
+.entry-now .entry-year {
+    color: var(--link);
+}
+
+.entry-now .entry-text {
+    color: var(--tagline);
+}
+
+/* The line starts at the "Now" dot instead of running above it */
+.entry-now .entry-logo {
+    border-left-color: transparent;
+}
+.entry-now .entry-logo::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 10px);   /* the dot's center: the cell minus its 20px bottom padding */
+    bottom: 0;
+    left: -2px;
+    width: 2px;
+    background-color: var(--line);
+}
+
+/* Blue, gently pulsing dot */
+.entry-now .entry-logo::before,
+.entry-now.is-reached .entry-logo::before {
+    z-index: 1;   /* above the line segment drawn by ::after */
+    background-color: var(--link);
+    animation: now-pulse 2.4s ease-out infinite;
+}
+
+@keyframes now-pulse {
+    0%   { box-shadow: 0 0 0 0 var(--link-line); }
+    70%  { box-shadow: 0 0 0 9px transparent; }
+    100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* ---------- Timeline: fade-in on scroll ---------- */
+
+/* Only when JavaScript runs (html.js), so the text never stays hidden without it.
+   The line and dots don't move, so the timeline stays continuous while entries appear. */
+.js .entry-year,
+.js .entry-logo img,
+.js .entry-text {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.js .entry.is-visible .entry-year,
+.js .entry.is-visible .entry-logo img,
+.js .entry.is-visible .entry-text {
+    opacity: 1;
+    transform: none;
+}
+
+/* Respect the visitor's "reduce motion" setting: no fading, sliding or pulsing */
+@media (prefers-reduced-motion: reduce) {
+    .js .entry-year,
+    .js .entry-logo img,
+    .js .entry-text {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .entry-now .entry-logo::before {
+        animation: none;
+    }
+}
+
 /* ---------- Footer (image credits) ---------- */
 
 .credits {
@@ -238,13 +336,17 @@ hr {
 
 /* ---------- Timeline hover ---------- */
 
-/* Highlight the hovered entry */
-.entry:hover .entry-year {
+/* Highlight the hovered entry (the "Now" marker keeps its own look) */
+.entry:not(.entry-now):hover .entry-year {
     color: var(--highlight);
 }
-.entry:hover .entry-logo {
+.entry:not(.entry-now):hover .entry-logo {
     border-left-color: var(--highlight);
 }
-.entry:hover .entry-logo::before {
+.entry:not(.entry-now):hover .entry-logo::before {
     background-color: var(--highlight);
+}
+.entry-life:not(.entry-now):hover .entry-logo::before {
+    background-color: var(--bg);
+    border-color: var(--highlight);
 }

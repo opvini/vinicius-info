@@ -16,6 +16,7 @@
     <script>
       (function () {
         var root = document.documentElement;
+        root.classList.add('js');
         var systemDark = matchMedia('(prefers-color-scheme: dark)');
         function apply(theme) { root.dataset.theme = theme; }
 
@@ -100,6 +101,12 @@
     <main>
       <ol class="timeline container">
 
+        <li class="entry entry-now">
+          <div class="entry-year">Now</div>
+          <div class="entry-logo"></div>
+          <p class="entry-text">Barcelona, Spain</p>
+        </li>
+
         <li class="entry">
           <div class="entry-year">2025</div>
           <div class="entry-logo"><img src="assets/semear.png" alt="Instituto Semear" width="100"></div>
@@ -134,7 +141,7 @@
           </p>
         </li>
 
-        <li class="entry">
+        <li class="entry entry-life">
           <div class="entry-year">2019</div>
           <div class="entry-logo"><img src="assets/spain.png" alt="Flag of Spain" width="100"></div>
           <p class="entry-text">
@@ -152,7 +159,7 @@
           </p>
         </li>
 
-        <li class="entry">
+        <li class="entry entry-life">
           <div class="entry-year">2017</div>
           <div class="entry-logo"><img class="flag-outline" src="assets/logos/hungary.svg" alt="Flag of Hungary" width="100"></div>
           <p class="entry-text">
@@ -234,7 +241,7 @@
           </p>
         </li>
 
-        <li class="entry">
+        <li class="entry entry-life">
           <div class="entry-year">2003</div>
           <div class="entry-logo"><img src="assets/drums.jpg" alt="Drums" width="80"></div>
           <p class="entry-text">
@@ -242,7 +249,7 @@
           </p>
         </li>
 
-        <li class="entry">
+        <li class="entry entry-life">
           <div class="entry-year">2002</div>
           <div class="entry-logo"><img src="assets/pc.jpg" alt="Personal computer" width="100"></div>
           <p class="entry-text">
@@ -250,7 +257,7 @@
           </p>
         </li>
 
-        <li class="entry">
+        <li class="entry entry-life">
           <div class="entry-year">1989</div>
           <div class="entry-logo"><img src="assets/aries.png" alt="Aries sign" width="100"></div>
           <p class="entry-text">
@@ -265,6 +272,8 @@
       Hungary map by <a href="https://commons.wikimedia.org/wiki/File:Flag-map_of_Hungary.svg" target="_blank" rel="noopener">Stasyan117</a>,
       <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, via Wikimedia Commons
     </footer>
+
+    <script src="assets/timeline.js?v=1" defer></script>
 
   </body>
 </html>
