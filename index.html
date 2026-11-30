@@ -8,16 +8,23 @@
     <meta name="keywords" content="Vinicius Lage, Product Manager, Technical Program Manager, Engineering, Software, MongoDB, AI, Embedded Systems">
     <meta name="author" content="Vinicius Lage">
 
-    <link rel="stylesheet" href="assets/style.css">
+    <!-- Bump ?v= whenever style.css changes, so browsers fetch the new file instead of a cached one -->
+    <link rel="stylesheet" href="assets/style.css?v=2">
 
-    <!-- Dark mode: starts light; if the visitor switched before, use their saved choice.
+    <!-- Dark mode: use the visitor's saved choice, otherwise follow their system setting.
          Runs in <head> so the page never flashes the wrong theme. -->
     <script>
       (function () {
         var root = document.documentElement;
+        var systemDark = matchMedia('(prefers-color-scheme: dark)');
         function apply(theme) { root.dataset.theme = theme; }
 
-        apply(localStorage.getItem('theme') || 'light');
+        apply(localStorage.getItem('theme') || (systemDark.matches ? 'dark' : 'light'));
+
+        // Follow live system changes (e.g. automatic dark mode at sunset) until the visitor picks a theme
+        systemDark.addEventListener('change', function (e) {
+          if (!localStorage.getItem('theme')) apply(e.matches ? 'dark' : 'light');
+        });
 
         document.addEventListener('click', function (e) {
           if (!e.target.closest('.theme-toggle')) return;
@@ -105,7 +112,7 @@
 
         <li class="entry">
           <div class="entry-year">2023</div>
-          <div class="entry-logo"><img class="logo-tile" src="assets/mongodb_logo.png" alt="MongoDB" width="200"></div>
+          <div class="entry-logo"><img class="logo-light" src="assets/logos/mongodb.svg" alt="MongoDB" width="100"><img class="logo-dark" src="assets/logos/mongodb-dark.svg" alt="MongoDB" width="100"></div>
           <p class="entry-text">
             Technical Program Manager and currently Product Manager at <a href="https://www.mongodb.com/" target="_blank" rel="noopener">MongoDB</a>.<br>
             I was very happy to transition from embedded and automotive to tech. MongoDB's values align with mine.
@@ -117,7 +124,7 @@
 
         <li class="entry">
           <div class="entry-year">2023<br>2019</div>
-          <div class="entry-logo"><img src="assets/tttech_logo.png" alt="TTTech" width="150"></div>
+          <div class="entry-logo"><img class="logo-light" src="assets/logos/tttech.svg" alt="TTTech" width="100"><img class="logo-dark" src="assets/logos/tttech-dark.svg" alt="TTTech" width="100"></div>
           <p class="entry-text">
             Embedded Software Engineer, Product Owner (team with 10+ people), and Chief Product Owner (business unit with 50+ people, led a team with 4 POs) at <a href="https://www.tttech-auto.com/" target="_blank" rel="noopener">TTTech</a>.
             We were developing an innovative platform for autonomous driving cars, and I was part of the management team of the
@@ -137,7 +144,7 @@
 
         <li class="entry">
           <div class="entry-year">2019<br>2017</div>
-          <div class="entry-logo"><img src="assets/thyssenkrupp_logo.png" alt="ThyssenKrupp" width="70"></div>
+          <div class="entry-logo"><img src="assets/logos/thyssenkrupp.svg" alt="ThyssenKrupp" width="70"></div>
           <p class="entry-text">
             Embedded Software Engineer and Embedded Software Architect at <a href="https://www.thyssenkrupp.hu/en/" target="_blank" rel="noopener">ThyssenKrupp</a>, Hungary.<br>
             Here, I learned how to work on large-scale global projects and collaborate with international teams.
@@ -147,7 +154,7 @@
 
         <li class="entry">
           <div class="entry-year">2017</div>
-          <div class="entry-logo"><img src="assets/hungary.webp" alt="Flag of Hungary" width="100"></div>
+          <div class="entry-logo"><img class="flag-outline" src="assets/logos/hungary.svg" alt="Flag of Hungary" width="100"></div>
           <p class="entry-text">
             Moved from Brazil to Budapest, Hungary. First time abroad and first job as an engineer.
           </p>
@@ -210,7 +217,7 @@
 
         <li class="entry">
           <div class="entry-year">2007<br>2004</div>
-          <div class="entry-logo"><img class="logo-tile" src="assets/ifmg.png" alt="IFMG" width="100"></div>
+          <div class="entry-logo"><img class="logo-light" src="assets/logos/ifmg.svg" alt="IFMG" width="100"><img class="logo-dark" src="assets/logos/ifmg-dark.svg" alt="IFMG" width="100"></div>
           <p class="entry-text">
             High school with a technical degree in Automation and Electronics - CEFET-OP, now <a href="https://ouropreto.ifmg.edu.br/ouropreto" target="_blank" rel="noopener">IFMG</a>, a renowned institute in Brazil!
             There, I had my first job with a monthly salary - I was 15 when I started as a programming language instructor, helping
@@ -253,6 +260,11 @@
 
       </ol>
     </main>
+
+    <footer class="credits container">
+      Hungary map by <a href="https://commons.wikimedia.org/wiki/File:Flag-map_of_Hungary.svg" target="_blank" rel="noopener">Stasyan117</a>,
+      <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, via Wikimedia Commons
+    </footer>
 
   </body>
 </html>

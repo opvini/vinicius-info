@@ -1,8 +1,8 @@
 /* ---------- Colors (light / dark) ---------- */
 
-/* Light by default; the toggle button switches to dark via data-theme="dark" */
+/* Follows the visitor's system setting; the toggle button overrides it via data-theme */
 :root {
-    color-scheme: light;
+    color-scheme: light dark;
     --bg:         light-dark(#fff, #161616);
     --text:       light-dark(#333, #d6d6d6);
     --tagline:    light-dark(#999, #8a8a8a);
@@ -12,6 +12,9 @@
     --link:       light-dark(#34678c, #8ab4d6);   /* same blue as the CV */
     --link-line:  light-dark(rgba(52, 103, 140, 0.4), rgba(138, 180, 214, 0.4));
     --hr:         light-dark(rgba(0, 0, 0, 0.75), rgba(255, 255, 255, 0.5));
+}
+:root[data-theme="light"] {
+    color-scheme: light;
 }
 :root[data-theme="dark"] {
     color-scheme: dark;
@@ -188,9 +191,18 @@ hr {
     border-radius: 5px;
 }
 
-/* Transparent logos with dark text get the same white tile as the other logos in dark mode */
-[data-theme="dark"] .entry-logo .logo-tile {
-    background-color: #fff;
+/* Logos with a separate dark-mode version: show the one that matches the theme */
+.entry-logo .logo-dark,
+[data-theme="dark"] .entry-logo .logo-light {
+    display: none;
+}
+[data-theme="dark"] .entry-logo .logo-dark {
+    display: block;
+}
+
+/* Faint outline so a flag's white stripe doesn't disappear into the light background */
+:root:not([data-theme="dark"]) .flag-outline {
+    filter: drop-shadow(0 0 0.5px rgba(0, 0, 0, 0.5));
 }
 
 .entry-text {
@@ -209,6 +221,22 @@ hr {
 .entry-text a:hover {
     text-decoration-color: currentColor;
 }
+
+/* ---------- Footer (image credits) ---------- */
+
+.credits {
+    padding-top: 10px;
+    padding-bottom: 20px;
+    color: var(--year);
+    font-size: 12px;
+    text-align: center;
+}
+
+.credits a {
+    color: inherit;
+}
+
+/* ---------- Timeline hover ---------- */
 
 /* Highlight the hovered entry */
 .entry:hover .entry-year {
