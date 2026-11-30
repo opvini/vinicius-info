@@ -138,8 +138,8 @@ hr {
 }
 
 .entry-text a {
-    color: inherit;
-    text-decoration-color: #bbb;
+    color: #34678c; /* same blue as the CV */
+    text-decoration-color: rgba(52, 103, 140, 0.4);
     text-underline-offset: 2px;
 }
 
