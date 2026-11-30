@@ -171,6 +171,7 @@ hr {
 
 .entry-year {
     align-self: center;
+    min-width: 4ch;   /* as wide as a 4-digit year, so "Now" doesn't shift its row's line on phones */
     padding-right: 8px;
     color: var(--year);
     font-size: 14px;
