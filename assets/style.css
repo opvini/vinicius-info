@@ -1,9 +1,28 @@
+/* ---------- Colors (light / dark) ---------- */
+
+/* Light by default; the toggle button switches to dark via data-theme="dark" */
+:root {
+    color-scheme: light;
+    --bg:         light-dark(#fff, #161616);
+    --text:       light-dark(#333, #d6d6d6);
+    --tagline:    light-dark(#999, #8a8a8a);
+    --year:       light-dark(#bbb, #6e6e6e);
+    --line:       light-dark(#cfcfcf, #3a3a3a);
+    --highlight:  light-dark(#2d2d2d, #e6e6e6);
+    --link:       light-dark(#34678c, #8ab4d6);   /* same blue as the CV */
+    --link-line:  light-dark(rgba(52, 103, 140, 0.4), rgba(138, 180, 214, 0.4));
+    --hr:         light-dark(rgba(0, 0, 0, 0.75), rgba(255, 255, 255, 0.5));
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+}
+
 /* ---------- Base ---------- */
 
 body {
     margin: 0;
-    background-color: white;
-    color: #333;
+    background-color: var(--bg);
+    color: var(--text);
     font-family: sans-serif;
     font-size: 16px;
     line-height: 1.4;
@@ -20,7 +39,41 @@ hr {
     height: 1px;
     margin: 20px 0;
     border: 0;
-    background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+    background-image: linear-gradient(to right, transparent, var(--hr), transparent);
+}
+
+/* ---------- Theme toggle ---------- */
+
+.theme-toggle {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    padding: 8px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--year);
+    cursor: pointer;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+    color: var(--highlight);
+}
+
+.theme-toggle svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* Show the moon in light mode and the sun in dark mode */
+.icon-sun,
+[data-theme="dark"] .icon-moon {
+    display: none;
+}
+[data-theme="dark"] .icon-sun {
+    display: block;
 }
 
 /* ---------- Profile header ---------- */
@@ -48,7 +101,7 @@ hr {
 
 .tagline {
     margin: 5px 0 10px;
-    color: #999;
+    color: var(--tagline);
     font-size: 18px;
     font-style: italic;
 }
@@ -56,6 +109,11 @@ hr {
 .social img {
     width: 40px;
     height: 40px;
+}
+
+/* The GitHub and LinkedIn icons are black; make them white in dark mode */
+[data-theme="dark"] .social img {
+    filter: invert(1);
 }
 
 /* Desktop: photo on the left, name and tagline on the right */
@@ -98,7 +156,7 @@ hr {
 .entry-year {
     align-self: center;
     padding-right: 8px;
-    color: #bbb;
+    color: var(--year);
     font-size: 14px;
     text-align: right;
 }
@@ -108,7 +166,7 @@ hr {
     display: flex;
     align-items: center;
     justify-content: center;
-    border-left: 2px solid #cfcfcf;
+    border-left: 2px solid var(--line);
 }
 
 /* The dot sitting on the timeline line */
@@ -118,9 +176,9 @@ hr {
     left: -8px;
     width: 10px;
     height: 10px;
-    border: 2px solid white;
+    border: 2px solid var(--bg);
     border-radius: 50%;
-    background-color: #cfcfcf;
+    background-color: var(--line);
 }
 
 .entry-logo img {
@@ -128,6 +186,11 @@ hr {
     height: auto;
     margin-left: 15px; /* nudges the logo away from the line */
     border-radius: 5px;
+}
+
+/* Transparent logos with dark text get the same white tile as the other logos in dark mode */
+[data-theme="dark"] .entry-logo .logo-tile {
+    background-color: #fff;
 }
 
 .entry-text {
@@ -138,8 +201,8 @@ hr {
 }
 
 .entry-text a {
-    color: #34678c; /* same blue as the CV */
-    text-decoration-color: rgba(52, 103, 140, 0.4);
+    color: var(--link);
+    text-decoration-color: var(--link-line);
     text-underline-offset: 2px;
 }
 
@@ -149,11 +212,11 @@ hr {
 
 /* Highlight the hovered entry */
 .entry:hover .entry-year {
-    color: #2d2d2d;
+    color: var(--highlight);
 }
 .entry:hover .entry-logo {
-    border-left-color: #2d2d2d;
+    border-left-color: var(--highlight);
 }
 .entry:hover .entry-logo::before {
-    background-color: #2d2d2d;
+    background-color: var(--highlight);
 }

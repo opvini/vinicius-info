@@ -10,6 +10,24 @@
 
     <link rel="stylesheet" href="assets/style.css">
 
+    <!-- Dark mode: starts light; if the visitor switched before, use their saved choice.
+         Runs in <head> so the page never flashes the wrong theme. -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        function apply(theme) { root.dataset.theme = theme; }
+
+        apply(localStorage.getItem('theme') || 'light');
+
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest('.theme-toggle')) return;
+          var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          localStorage.setItem('theme', next);
+          apply(next);
+        });
+      })();
+    </script>
+
     <!-- Favicon -->
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
@@ -46,6 +64,16 @@
   </head>
   <body>
 
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+      </svg>
+    </button>
+
     <header class="profile container">
       <div class="profile-photo">
         <img src="assets/me.jpg" alt="Vinicius Lage" width="240" height="240">
@@ -77,9 +105,9 @@
 
         <li class="entry">
           <div class="entry-year">2023</div>
-          <div class="entry-logo"><img src="assets/mongodb_logo.png" alt="MongoDB" width="200"></div>
+          <div class="entry-logo"><img class="logo-tile" src="assets/mongodb_logo.png" alt="MongoDB" width="200"></div>
           <p class="entry-text">
-            Technical Program Manager and currently Product Manager at MongoDB.<br>
+            Technical Program Manager and currently Product Manager at <a href="https://www.mongodb.com/" target="_blank" rel="noopener">MongoDB</a>.<br>
             I was very happy to transition from embedded and automotive to tech. MongoDB's values align with mine.
             As a TPM, I supported key initiatives and help coordinate the Core Platforms department while also driving process improvements across the whole R&amp;D.
             I also supported the growth of Core Platforms from 10 to 60+ engineers.
@@ -129,10 +157,10 @@
           <div class="entry-year">2018<br>2016</div>
           <div class="entry-logo"><img src="assets/itv_logo.png" alt="Vale Institute of Technology" width="100"></div>
           <p class="entry-text">
-            Master's at Vale Institute of Technology, Brazil.<br>
+            Master's at <a href="https://www.itv.org/en/home-2/" target="_blank" rel="noopener">Vale Institute of Technology</a>, Brazil.<br>
             I developed a bench system (hardware, mechanics, firmware, mathematical model and software) for measuring iron ore moisture.
             The results were great: I got a patent (<a href="https://busca.inpi.gov.br/pePI/servlet/PatenteServletController?Action=detail&amp;CodPedido=1519226&amp;SearchParameter=10%202019%20016715&amp;Resumo=&amp;Titulo=" target="_blank" rel="noopener">BR-102019016715-7</a>), published papers, and won an award for
-            best presentation at the 12th ICST 2018 (IEEE). Later, the first spin-off of our university was founded by my mentor,
+            best presentation at the <a href="https://ieeexplore.ieee.org/document/8603578" target="_blank" rel="noopener">12th ICST 2018 (IEEE)</a>. Later, the first spin-off of our university was founded by my mentor,
             and my work is now part of their product portfolio.<br>
             Vale Institute of Technology has a <a href="https://mitsloan.mit.edu/global-impact/global-programs/vale-institute-technology" target="_blank" rel="noopener">partnership with MIT Sloan</a>.
           </p>
@@ -142,8 +170,8 @@
           <div class="entry-year">2014</div>
           <div class="entry-logo"><img src="assets/sony.jpeg" alt="Sony Music" width="100"></div>
           <p class="entry-text">
-            I've played drums in several bands. One of them, SambaBen, was part of the Sony Music artists portfolio for a year
-            after taking part in the reality show Breakout Brasil - keeping my musician soul alive!
+            I've played drums in several bands. One of them, <a href="https://www.youtube.com/watch?v=OKpau8GG_Oo" target="_blank" rel="noopener">SambaBen</a>, was part of the Sony Music artists portfolio for a year
+            after taking part in the reality show <a href="https://grandesnomesdapropaganda.com.br/veiculos/canal-sony-anuncia-estreia-de-breakout-brasil/" target="_blank" rel="noopener">Breakout Brasil</a> - keeping my musician soul alive!
           </p>
         </li>
 
@@ -151,9 +179,11 @@
           <div class="entry-year">2017<br>2012</div>
           <div class="entry-logo"><img src="assets/impactual_logo.png" alt="Impactual Digital Mídia" width="100"></div>
           <p class="entry-text">
-            I founded and managed Impactual Digital Mídia, a small company in Brazil (5+ employees) operating in two states: Minas Gerais and São Paulo. We served major clients, including McDonald's, Subway, and KFC.
-            The company specialized in installing and operating digital billboards in strategic urban locations, renting out advertising space. I transformed the business into a franchise model, and within four years, we expanded to four cities, operating five high-tech digital billboards.
-            Additionally, I launched RUPE, a physical discount coupon service in Ouro Preto.
+            I founded and managed Impactual Digital Mídia, a DOOH (digital out-of-home) advertising company in Brazil.
+            We installed and operated digital billboards in strategic urban locations and rented out the advertising space.
+            I transformed the business into a franchise model, and within four years we were operating five high-tech digital billboards
+            in four cities across Minas Gerais and São Paulo, serving 200+ customers, including McDonald's, Subway, and KFC - all with a small team of 5+ people.
+            I also launched RUPE, a physical discount coupon service in Ouro Preto.
             In January 2017, the company was acquired by <a href="https://www.admidea.com.br/" target="_blank" rel="noopener">AdMidea</a>.
           </p>
         </li>
@@ -162,7 +192,7 @@
           <div class="entry-year">2014<br>2009</div>
           <div class="entry-logo"><img src="assets/ufop_logo.jpg" alt="UFOP" width="40"></div>
           <p class="entry-text">
-            BSc in Automation Engineering from Universidade Federal de Ouro Preto (UFOP), Brazil.
+            BSc in Automation Engineering from <a href="https://en.ufop.br/" target="_blank" rel="noopener">Universidade Federal de Ouro Preto (UFOP)</a>, Brazil.
             During my studies, I was actively involved in lab activities whenever
             I was not engaged in internships or managing my own company.
             I have also published multiple papers in the fields of embedded systems and data processing.
@@ -173,16 +203,16 @@
           <div class="entry-year">2009<br>2006</div>
           <div class="entry-logo"><img src="assets/isecretaria.png" alt="iSecretária.net" width="80"></div>
           <p class="entry-text">
-            I built iSecretária.net - a SMS based social media, in Brazil, reaching 210k active users and 50k daily SMS.
+            I built <a href="https://web.archive.org/web/20090615005124/http://www.isecretaria.net:80/" target="_blank" rel="noopener">iSecretária.net</a> - a SMS based social media, in Brazil, reaching 210k active users and 50k daily SMS.
             I developed it using PHP, MySQL, HTML and JavaScript. It was my first contact with Ads, the sole revenue stream.
           </p>
         </li>
 
         <li class="entry">
           <div class="entry-year">2007<br>2004</div>
-          <div class="entry-logo"><img src="assets/ifmg.png" alt="IFMG" width="100"></div>
+          <div class="entry-logo"><img class="logo-tile" src="assets/ifmg.png" alt="IFMG" width="100"></div>
           <p class="entry-text">
-            High school with a technical degree in Automation and Electronics - CEFET-OP, now IFMG, a renomated institute in Brazil!
+            High school with a technical degree in Automation and Electronics - CEFET-OP, now <a href="https://ouropreto.ifmg.edu.br/ouropreto" target="_blank" rel="noopener">IFMG</a>, a renomated institute in Brazil!
             There, I had my first job with a monthly salary - I was 15 when I started as a programming language instructor, helping
             other students with progrmaming languages (C, Pascal, HTML, JavaScript and Delphi) and with eletronics - digital and analog circuits.
           </p>
@@ -217,7 +247,7 @@
           <div class="entry-year">1989</div>
           <div class="entry-logo"><img src="assets/aries.png" alt="Aries sign" width="100"></div>
           <p class="entry-text">
-            I was born on April. I am from Ouro Preto - Minas Gerais, Brazil, a very beautiful city!
+            I was born on April. I am from Ouro Preto - Minas Gerais, Brazil, <a href="https://whc.unesco.org/en/list/124/" target="_blank" rel="noopener">a very beautiful city</a>!
           </p>
         </li>
 
